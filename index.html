@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Academic Command Centre · MDCAT 2027</title>
+<meta name="claude:search" content="An academic dashboard for HSSC Pre-Medical marks and MDCAT 2027 planning. Shows grades, subject analysis, an improvement roadmap and an aggregate calculator with editable marks, in a glass style with an animated heartbeat line on a chart-paper grid, in teal, saffron and coral.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2e6;--ink:#0c2b2a;--dim:#48645f;--glass:rgba(255,255,255,.6);--edge:rgba(12,80,70,.18);--sh:8px 10px 24px rgba(20,70,55,.16),inset 1px 1px 2px #fff;--in:inset 3px 3px 8px rgba(20,70,55,.18),inset -3px -3px 8px #fff;--a:#b23a22;--m:#00715f;--c:#c02f45;--g:#8c5c00;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#041c1d;--ink:#eefaf3;--dim:#9cc2ba;--glass:rgba(120,255,220,.06);--edge:rgba(140,255,225,.18);--sh:8px 12px 28px rgba(0,0,0,.45),inset 1px 1px 1px rgba(180,255,235,.16);--in:inset 3px 3px 8px rgba(0,0,0,.5),inset -2px -2px 6px rgba(150,255,225,.08);--a:#ffb22e;--m:#35e8bd;--c:#ff6f61;--g:#ffd45c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#041c1d;--ink:#eefaf3;--dim:#9cc2ba;--glass:rgba(120,255,220,.06);--edge:rgba(140,255,225,.18);--sh:8px 12px 28px rgba(0,0,0,.45),inset 1px 1px 1px rgba(180,255,235,.16);--in:inset 3px 3px 8px rgba(0,0,0,.5),inset -2px -2px 6px rgba(150,255,225,.08);--a:#ffb22e;--m:#35e8bd;--c:#ff6f61;--g:#ffd45c}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:15px/1.5 "Bricolage Grotesque",system-ui,sans-serif;background-image:linear-gradient(var(--edge) 1px,transparent 1px),linear-gradient(90deg,var(--edge) 1px,transparent 1px);background-size:28px 28px;min-height:100vh}
+.ecg{width:100%;height:70px;display:block;grid-column:1/-1}.ecg path{fill:none;stroke-width:2.5;stroke-linejoin:round;vector-effect:non-scaling-stroke}.ecg .live{stroke:var(--c);stroke-dasharray:18 82;animation:beat 3.2s linear infinite;filter:drop-shadow(0 0 6px var(--c))}@keyframes beat{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+main{max-width:980px;margin:auto;padding:20px 14px 50px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.card{background:var(--glass);border:1px solid var(--edge);box-shadow:var(--sh);backdrop-filter:blur(18px);border-radius:34px 10px;padding:20px}
+h1{font-size:clamp(1.5rem,5vw,2.4rem);line-height:1.15}h2{font-size:1.1rem;margin-bottom:12px}p,small{color:var(--dim)}
+.hero{display:flex;flex-wrap:wrap;gap:24px;align-items:center}.hero>div:last-child{flex:1;min-width:230px}
+.ring{--p:0;width:190px;height:190px;border-radius:50%;margin:auto;display:grid;place-items:center;background:conic-gradient(var(--m),var(--a) calc(var(--p)*.6%),var(--c) calc(var(--p)*1%),transparent 0);box-shadow:var(--sh);transition:--p 1.4s}
+@property --p{syntax:'<number>';inherits:false;initial-value:0}
+.ring div{width:152px;height:152px;border-radius:50%;background:var(--bg);box-shadow:var(--in);display:grid;place-content:center;text-align:center}.ring b{font-size:2.1rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-top:14px}.stats div{box-shadow:var(--in);border-radius:18px;padding:10px 14px}.stats b{display:block;font-size:1.25rem}
+nav{display:flex;gap:8px;flex-wrap:wrap}button{font:600 .85rem "Bricolage Grotesque",sans-serif;color:var(--ink);background:var(--glass);border:1px solid var(--edge);box-shadow:var(--sh);border-radius:99px;padding:10px 16px;cursor:pointer}button[aria-pressed=true]{background:var(--a);color:var(--bg)}
+section{display:none}section.on{display:block;animation:in .4s}@keyframes in{from{opacity:0;transform:scale(.97)}}
+.x{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:560px}td,th{text-align:left;padding:8px 5px;border-bottom:1px solid var(--edge)}th{font-size:.75rem;color:var(--dim)}
+input,textarea{font:600 .9rem "Bricolage Grotesque",sans-serif;color:var(--ink);background:transparent;border:0;border-radius:12px;box-shadow:var(--in);padding:7px;width:66px}textarea{width:100%;height:80px;margin:10px 0}
+:focus-visible{outline:2px solid var(--a)}
+.bar{display:grid;grid-template-columns:minmax(90px,160px) 1fr 56px;gap:10px;align-items:center;margin:11px 0;font-size:.85rem}.bar span{height:14px;border-radius:9px;box-shadow:var(--in);overflow:hidden}.bar em{display:block;height:100%;border-radius:9px;transition:width 1s}
+.form{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}.form label{font-size:.8rem;color:var(--dim)}.form input{display:block;width:120px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<main>
+<div class="card hero"><div class="ring" id="ring"><div><b id="pct"></b><small id="grade"></small></div></div>
+<div><h1>Academic Command Centre</h1><p>HSSC Pre-Medical result and MDCAT 2027 plan</p><div class="stats" id="stats"></div></div></div>
+<svg class="ecg" viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40H150l18-8 16 8h40l12 14 16-50 18 62 14-26h50l22-14 22 14H600l18-8 16 8h40l12 14 16-50 18 62 14-26h214" stroke="var(--edge)"/><path class="live" pathLength="100" d="M0 40H150l18-8 16 8h40l12 14 16-50 18 62 14-26h50l22-14 22 14H600l18-8 16 8h40l12 14 16-50 18 62 14-26h214"/></svg>
+<nav id="nav"></nav>
+<section class="card"><h2>Subject marks</h2><p>Edit any “obtained” mark. Everything recalculates.</p><div class="x"><table id="marks"></table></div></section>
+<section class="card"><h2>Performance by subject</h2><div id="bars"></div><p id="pri"></p></section>
+<section class="card"><h2>Improvement roadmap</h2><div class="form"><label>Target total<input id="target" type="number"></label></div><div class="x"><table id="road"></table></div><p id="plan"></p></section>
+<section class="card"><h2>MDCAT 2027 aggregate</h2><p>Weights are 10% Matric, 40% FSc and 50% MDCAT. They are provisional for 2027, so confirm them officially.</p><br><div class="form" id="calc"></div><div class="stats" id="agg"></div></section>
+<section class="card"><h2>Backup and restore</h2><p>Edits are saved only in this browser. Copy a backup code and keep it somewhere safe.</p><textarea id="code" aria-label="Backup code"></textarea><nav><button id="copy">Copy backup</button><button id="load">Restore from code</button><button id="reset">Reset to original</button></nav><p id="msg" role="status"></p></section>
+</main>
+<script>
+const N=['Tarjuma-tul-Quran','Urdu','English','Islamic Education','Pakistan Studies','Physics','Chemistry','Biology'],
+MAX=[[50,50,0],[100,100,0],[100,100,0],[50,0,0],[0,50,0],[85,85,30],[85,85,30],[85,85,30]],BG=['A','A','A','A','A','A','A','A'],
+DEF={m:[[42,40,0],[80,78,0],[85,82,0],[44,0,0],[0,43,0],[68,70,25],[66,69,24],[70,72,26]],g:[3,20,17,3,4,12,18,15],t:1110,c:[1000,1200,120,180,85]};
+let S=structuredClone(DEF);
+const valid=d=>d&&d.m?.length==8&&d.g?.length==8&&d.c?.length==5&&[...d.m.flat(),...d.g,...d.c,d.t].every(Number.isFinite);
+try{const d=JSON.parse(localStorage.getItem('acc'));if(valid(d))S=d}catch(e){}
+const $=id=>document.getElementById(id),sum=a=>a.reduce((x,y)=>x+y,0),f=x=>(x*100).toFixed(2)+'%',
+col=p=>p>=.85?'var(--m)':p>=.8?'var(--g)':'var(--c)',box=(k,v)=>`<div><small>${k}</small><b>${v}</b></div>`,
+inp=(v,k,max,label)=>`<input type="number" min="0" max="${max}" value="${v}" data-k="${k}" aria-label="${label}">`;
+function inputs(){
+$('marks').innerHTML='<tr><th>Subject<th>First year<th>Second year<th>Practical<th>Score<th>Board grade</tr>'+N.map((n,i)=>`<tr><td>${n}${[0,1,2].map(j=>`<td>${MAX[i][j]?inp(S.m[i][j],'m.'+i+'.'+j,MAX[i][j],n+['first year','second year','practical'][j])+' <small>/'+MAX[i][j]+'</small>':'–'}`).join('')}<td id="s${i}"><td>${BG[i]}</tr>`).join('');
+$('road').innerHTML='<tr><th>Subject<th>Current<th>Planned gain<th>Goal</tr>'+N.map((n,i)=>`<tr><td>${n}<td id="r${i}"><td>${inp(S.g[i],'g.'+i,sum(MAX[i]),n+' gain')}<td id="q${i}"></tr>`).join('');
+$('target').value=S.t;$('target').dataset.k='t';
+$('calc').innerHTML=['Matric obtained','Matric total','MDCAT score','MDCAT total','Desired aggregate %'].map((l,i)=>`<label>${l}${inp(S.c[i],'c.'+i,'',l)}</label>`).join('')}
+function draw(){
+const tot=S.m.map(sum),mx=MAX.map(sum),got=sum(tot),all=sum(mx),p=got/all,part=j=>sum(S.m.map(r=>r[j]))+' / '+sum(MAX.map(r=>r[j]));
+$('ring').style.setProperty('--p',p*100);$('pct').textContent=f(p);$('grade').textContent='Grade '+(p>=.8?'A+':p>=.7?'A':p>=.6?'B':p>=.5?'C':p>=.4?'D':p>=.33?'E':'F');
+$('stats').innerHTML=box('Total marks',got+' / '+all)+box('Marks lost',all-got)+box('First year',part(0))+box('Second year',part(1))+box('Practical',part(2))+box('Needed for target',Math.max(0,S.t-got));
+const q=tot.map((v,i)=>v/mx[i]);
+q.forEach((v,i)=>{$('s'+i).innerHTML=`<b style="color:${col(v)}">${f(v)}</b>`;$('r'+i).textContent=tot[i]+' / '+mx[i];const t=tot[i]+S.g[i];$('q'+i).textContent=t>mx[i]?'Above maximum':t});
+$('bars').innerHTML=[...q.keys()].sort((a,b)=>q[b]-q[a]).map(i=>`<div class="bar">${N[i]}<span><em style="width:${q[i]*100}%;background:${col(q[i])}"></em></span><b>${(q[i]*100).toFixed(1)}%</b></div>`).join('');
+$('pri').textContent='Most marks to recover: '+[...q.keys()].sort((a,b)=>(mx[b]-tot[b])-(mx[a]-tot[a])).slice(0,3).map(i=>N[i]+' ('+(mx[i]-tot[i])+')').join(', ');
+const plan=got+sum(S.g),over=S.g.some((g,i)=>tot[i]+g>mx[i]);
+$('plan').textContent=`Planned total: ${plan} / ${all}. `+(over?'Lower the gains that go above maximum.':plan>=S.t?'This plan reaches your target.':(S.t-plan)+' marks still to plan.');
+const[mo,mt,sc,st,want]=S.c,base=mo/mt*.1+p*.4,need=Math.max(0,Math.ceil((want/100-base)/.5*st-1e-6));
+$('agg').innerHTML=mt>0&&st>0?box('Your aggregate',f(base+sc/st*.5))+box('Highest possible',f(base+.5))+box('MDCAT score needed',need>st?'Not reachable':need+' / '+st):'Enter totals above zero.'}
+const save=()=>{try{localStorage.setItem('acc',JSON.stringify(S))}catch(e){}};
+document.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;let v=Math.max(0,+e.target.value||0);const max=+e.target.max;if(e.target.max&&v>max)e.target.value=v=max;const a=k.split('.'),last=a.pop();let o=S;if(!a.length)S[last]=v;else{a.forEach(x=>o=o[x]);o[last]=v}save();draw()});
+const tabs=['Marks','Analysis','Roadmap','MDCAT','Backup'],sec=[...document.querySelectorAll('section')];
+const show=i=>{sec.forEach((s,j)=>s.classList.toggle('on',i==j));[...$('nav').children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j))};
+tabs.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>show(i);$('nav').append(b)});
+$('copy').onclick=async()=>{$('code').value=JSON.stringify(S);try{await navigator.clipboard.writeText($('code').value);$('msg').textContent='Backup copied.'}catch(e){$('code').select();$('msg').textContent='Select the code and copy it.'}};
+$('load').onclick=()=>{try{const d=JSON.parse($('code').value);if(!valid(d))throw 0;S=d;save();inputs();draw();$('msg').textContent='Backup restored.'}catch(e){$('msg').textContent='That code is not valid. Paste the full backup.'}};
+let armed;$('reset').onclick=()=>{if(!armed){armed=1;$('msg').textContent='Press reset again to discard your edits.';return}armed=0;S=structuredClone(DEF);save();inputs();draw();$('msg').textContent='Original marks restored.'};
+inputs();draw();show(0);
+</script></body></html>
